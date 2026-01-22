@@ -1,0 +1,116 @@
+:host {
+  display: block;
+  background-color: #f5f6f8;
+  min-height: 100vh;
+}
+
+.investments-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.page-header {
+  background-color: #3f4254;
+  color: white;
+  padding: 3rem 2rem 5rem 2rem;
+  
+  .header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+  }
+}
+
+.content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  margin-top: -2rem;
+  width: 100%;
+}
+
+::ng-deep .p-datatable {
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 0 20px 0 rgba(76, 87, 125, 0.02);
+  border: none;
+  overflow: hidden;
+
+  .p-datatable-header {
+    background: white;
+    padding: 1rem;
+    border-bottom: 1px solid #eff2f5;
+  }
+
+  .p-datatable-thead > tr > th {
+    background: white;
+    color: #b5b5c3;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 1rem;
+    border-bottom: 1px solid #eff2f5;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .p-datatable-tbody > tr {
+    background: white;
+    transition: background-color 0.2s;
+
+    > td {
+      padding: 1rem;
+      border-bottom: 1px solid #eff2f5;
+      color: #3f4254;
+      font-size: 0.95rem;vertical-align: middle;
+    }
+
+    &:hover {
+      background-color: #f9f9f9;
+    }
+    
+    &:last-child > td {
+      border-bottom: none;
+    }
+
+    &.disabled-row {
+      opacity: 0.6;
+      background-color: #f5f6f8;
+      pointer-events: none;
+    }
+  }
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+
+  button.p-button {
+    color: #b5b5c3;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    
+    &:hover:not([disabled]) {
+      color: #3f4254;
+      background: #f5f6f8;
+    }
+
+    &[disabled] {
+      opacity: 0.3;
+      cursor: default;
+    }
+  }
+}
+
+.text-gray-500 { color: #a1a5b7 !important; }
+.text-gray-600 { color: #7e8299 !important; }
+.font-medium { font-weight: 500 !important; }
+.cursor-pointer { cursor: pointer; }

@@ -1,0 +1,109 @@
+<div class="rescue-page">
+  <div class="page-header">
+    <div class="header-content">
+      <h1>DADOS DO INVESTIMENTOS</h1>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="summary-card">
+      <div class="summary-item">
+        <div class="icon-circle">
+          <i class="pi pi-user"></i>
+        </div>
+        <div class="summary-details">
+          <span class="label">NOME</span>
+          <span class="value">{{ investment?.nome }}</span>
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="icon-circle">
+          <i class="pi pi-chart-line"></i>
+        </div>
+        <div class="summary-details">
+          <span class="label">OBJETIVO</span>
+          <span class="value">{{ investment?.objetivo }}</span>
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="icon-circle">
+          <i class="pi pi-wallet"></i>
+        </div>
+        <div class="summary-details">
+          <span class="label">SALDO TOTAL</span>
+          <span class="value">{{ investment?.saldoTotal | brCurrency }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rescue-section">
+      <h2>RESGATE</h2>
+      
+      <div class="table-card" *ngIf="rescueForm">
+        <form [formGroup]="rescueForm">
+          <div class="grid-header">
+            <div class="col-id">#</div>
+            <div class="col-action">AÇÃO</div>
+            <div class="col-balance">SALDO ACUMULADO</div>
+            <div class="col-input">VALOR A RESGATAR</div>
+          </div>
+
+          <div formArrayName="stocks">
+            <div 
+              *ngFor="let stock of stocks; let i = index; trackBy: trackByStockId" 
+              [formGroupName]="i"
+              class="grid-row">
+              
+              <div class="col-id">{{ i + 1 }}</div>
+              <div class="col-action font-medium">{{ stock.nome }}</div>
+              <div class="col-balance text-gray-600">
+                {{ stock.saldoAcumulado | brCurrency }}
+              </div>
+              <div class="col-input">
+                <input
+                  type="text"
+                  pInputText
+                  formControlName="valorResgate"
+                  appCurrencyMask
+                  placeholder="Valor a ser resgatado"
+                  class="rescue-input"
+                  [class.ng-invalid]="stock.erro"
+                  [class.ng-dirty]="stock.erro"
+                />
+                <small *ngIf="stock.erro" class="error-text">
+                  {{ stock.erro }}
+                </small>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="table-footer">
+          <div class="total-info">
+            <span class="total-label">VALOR TOTAL DO RESGATE:</span>
+            <span class="total-value">{{ totalRescue | brCurrency }}</span>
+          </div>
+          <div class="actions">
+            <button 
+              pButton 
+              label="VOLTAR" 
+              class="p-button-secondary btn-custom btn-voltar"
+              (click)="onCancel()">
+            </button>
+            <button 
+              pButton 
+              label="CONFIRMAR RESGATE" 
+              class="p-button-primary btn-custom btn-confirmar"
+              (click)="onConfirmRescue()"
+              [disabled]="totalRescue === 0">
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modals -->
+<app-success-modal #successModal (newRescue)="onNewRescue()"></app-success-modal>
+<app-error-modal #errorModal></app-error-modal>

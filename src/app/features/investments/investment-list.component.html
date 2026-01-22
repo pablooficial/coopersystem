@@ -1,0 +1,64 @@
+<div class="investments-container">
+  <div class="page-header">
+    <div class="header-content">
+      <h1>INVESTIMENTOS</h1>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <p-table 
+      [value]="(investments$ | async) || []" 
+      [loading]="loading"
+      styleClass="p-datatable-sm" 
+      [tableStyle]="{'min-width': '50rem'}">
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width: 50px" class="text-center">#</th>
+          <th>NOME</th>
+          <th>OBJETIVO</th>
+          <th class="text-right">SALDO</th>
+          <th style="width: 120px"></th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-investment let-i="rowIndex">
+        <tr [class.disabled-row]="!isAvailable(investment)">
+          <td class="text-center text-gray-500">{{ i + 1 }}</td>
+          <td class="font-medium">{{ investment.nome }}</td>
+          <td class="text-gray-600">{{ investment.objetivo }}</td>
+          <td class="text-right font-medium">{{ investment.saldoTotal | brCurrency }}</td>
+          <td class="text-right">
+            <div class="action-buttons">
+              <button
+                pButton
+                icon="pi pi-search"
+                class="p-button-text p-button-secondary p-button-sm"
+                (click)="$event.stopPropagation(); onView(investment)">
+              </button>
+              <button
+                pButton
+                icon="pi pi-pencil"
+                class="p-button-text p-button-secondary p-button-sm"
+                (click)="$event.stopPropagation(); onEdit(investment)">
+              </button>
+              <button
+                pButton
+                icon="pi pi-trash"
+                class="p-button-text p-button-secondary p-button-sm"
+                (click)="$event.stopPropagation(); onDelete(investment)">
+              </button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+
+<app-investment-view-modal #viewModal (rescue)="onRescue($event)"></app-investment-view-modal>
+<app-investment-edit-modal #editModal (save)="onSaveEdit($event)"></app-investment-edit-modal>
+<app-confirm-modal
+  #deleteModal
+  title="EXCLUIR INVESTIMENTO"
+  message="Deseja realmente excluir este investimento? Esta ação não poderá ser desfeita."
+  (confirm)="onConfirmDelete()">
+</app-confirm-modal>
